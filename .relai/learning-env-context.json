@@ -1,0 +1,21 @@
+{
+  "schema_version": "relai.learning_env_context.v1",
+  "agent": {
+    "entrypoint": "src/finance_agent/agent.py",
+    "runner_summary": "The simulator calls build_agent() to construct the OpenAI Agents SDK agent, then drives each turn with Runner.run(), maintaining full conversation history between turns via result.to_input_list()."
+  },
+  "components": [],
+  "log_notes": [
+    "User turns appear as user_message events.",
+    "Agent final answers appear as agent_message events.",
+    "WebSearchTool calls are hosted inside the OpenAI model provider and do not appear as local tool_call events in the RELAI transcript."
+  ],
+  "learning_env_guidance": [
+    "Use FixedInput for regression tests where the exact question wording or a specific short multi-turn sequence is itself the cause of regression.",
+    "Use PersonaInput for scenarios where user tone, follow-up persistence, financial domain expertise, or ambiguous intent matters.",
+    "Use LLMJudgeEvaluator to assess answer accuracy, source quality, factual precision, and appropriate hedging when data is unavailable.",
+    "Use CodeEvaluator only for deterministic checks, such as verifying that specific ticker symbols, numeric figures, or units appear in the final output.",
+    "Component targets are not available: the sole tool is WebSearchTool, a hosted tool that cannot be intercepted locally.",
+    "OPENAI_API_KEY must be set in .relai/simulator.env before running; live web search will be performed on every simulation turn."
+  ]
+}

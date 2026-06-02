@@ -1,0 +1,18 @@
+{
+  "schema_version": "relai.runtime_manifest.v1",
+  "env": [
+    {
+      "name": "OPENAI_API_KEY",
+      "required": true,
+      "sensitive": true,
+      "reason": "Required by the OpenAI Agents SDK to call the model and execute WebSearchTool."
+    },
+    {
+      "name": "OPENAI_MODEL",
+      "required": false,
+      "sensitive": false,
+      "reason": "Overrides the default model (gpt-5.4) used by the financial research agent."
+    }
+  ],
+  "files": []
+}
